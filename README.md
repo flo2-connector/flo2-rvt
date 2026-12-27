@@ -543,6 +543,13 @@ The command line (`npx flo2-rvt register`, step 3) stays, for an owner who runs 
    It prints the owner prefix and how it was settled, each version and alias, and the cap Autodesk reports. flo2-rvt's server reads the same prefix from `GET /forgeapps/me` for every job. It sends GET, POST, PATCH and PUT, never DELETE. From flo2.io, the cap is the person's own flo2.io monthly limit in whole hours, rounded up, and no nickname is set: a nickname the app has is kept, and an app with none is named by its client id.
 4. **Check the engines** whenever the monthly check asks: `npx flo2-rvt engines` lists Design Automation's Revit engines beside the dates Autodesk's Engine Lifecycle Policy page gives. The Revit 2024 engine takes no new AppBundles or Activities after **2027-03-29** and is removed on 2029-03-29.
 
+## The helper standard
+
+[What a program may expect of a helper](https://github.com/flo2-connector/modules/blob/main/docs/helper-standard.md), version 1, says what any program that calls a helper may rely on. flo2-rvt 0.17.1 was compared with it on 2026-12-27, by reading, and differs in two points:
+
+- It answers only flo2.io, which hands over the job and the person's short-lived Autodesk token with each call (section 1, point 4). That is by design.
+- `report.json` names the add-in's version, Revit's build and an edit's change list by its sha256, and not the model file it read (section 3, point 3). flo2.io knows which one it was.
+
 ## Development
 
 ```sh
